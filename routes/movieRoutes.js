@@ -42,6 +42,13 @@ router.put('/:id', validateMovieData, async (req, res) => {
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
+router.delete('/clear', async (req, res) => {
+    try {
+        await Movie.clearAllMovies();
+        res.json({ message: 'Все фильмы удалены' });
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
 router.delete('/:id', async (req, res) => {
     try {
         const result = await Movie.deleteMovie(req.params.id);

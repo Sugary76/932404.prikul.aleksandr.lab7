@@ -5,7 +5,7 @@ const dbAll = (sql, params = []) => new Promise((resolve, reject) => {
 });
 
 const dbRun = (sql, params = []) => new Promise((resolve, reject) => {
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
         if (err) reject(err);
         else resolve({ lastID: this.lastID, changes: this.changes });
     });
@@ -38,4 +38,8 @@ async function deleteMovie(id) {
     return await dbRun('DELETE FROM movies WHERE id = ?', [id]);
 }
 
-module.exports = { getAllMovies, createMovie, updateMovie, deleteMovie };
+async function clearAllMovies() {
+    return await dbRun('DELETE FROM movies', []);
+}
+
+module.exports = { getAllMovies, createMovie, updateMovie, deleteMovie, clearAllMovies };

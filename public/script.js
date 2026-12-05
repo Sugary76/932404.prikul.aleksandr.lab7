@@ -167,6 +167,17 @@ async function addExamples() {
   seeding = false;
 }
 
+$('clearBtn').addEventListener('click', async () => {
+  if (!confirm('Удалить ВСЕ фильмы из базы?')) return;
+  try {
+    await api(API + '/clear', { method: 'DELETE' });
+    showMessage('База очищена', 'success');
+    loadMovies();
+  } catch (e) {
+    showMessage(e.message, 'error');
+  }
+});
+
 $('seedBtn').addEventListener('click', addExamples);
 $('applyBtn').addEventListener('click', loadMovies);
 $('resetBtn').addEventListener('click', () => {
